@@ -1,0 +1,74 @@
+<div class="chatbox">
+  <div class="chat-header">Chat with us 💬</div>
+  <div class="chat-body">
+    <p>👋 Hi there! How can I help you today?</p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userMessage" placeholder="Type your message..." />
+    <button onclick="sendToWhatsApp()">Send</button>
+  </div>
+</div>
+<a href="https://wa.me/2348012345678?text=Hello!%20I%20want%20to%20know%20more%20about%20your%20services" target="_blank">
+  Chat with us on WhatsApp
+</a>
+
+<style>
+.chatbox {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.chat-header {
+  background: #25D366;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.chat-body {
+  padding: 10px;
+  height: 150px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #333;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+.chat-input button {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.chat-input button:hover {
+  background: #128C7E;
+}
+</style>
+
+<script>
+function sendToWhatsApp() {
+  const message = document.getElementById("userMessage").value;
+  const phoneNumber = "+2348096093121"; // your WhatsApp number
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
